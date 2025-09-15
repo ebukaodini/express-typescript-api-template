@@ -1,0 +1,4 @@
+export class {{resource.singular.pascalCase}} {
+  id: number;
+  name: string;
+}
