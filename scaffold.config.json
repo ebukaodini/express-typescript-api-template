@@ -1,3 +1,41 @@
 {
-  "framework": "express"
+  "version": 1,
+  "templates": {
+    "controller": {
+      "description": "Create a controller file",
+      "src": "./scaffolds/controller.tp",
+      "dest": "./src/features/{{resource.plural.hyphenCase}}/{{resource.singular.hyphenCase}}.controller.ts"
+    },
+    "dto": {
+      "description": "Create a DTO file",
+      "src": "./scaffolds/dto.tp",
+      "dest": "./src/features/{{resource.plural.hyphenCase}}/{{resource.singular.hyphenCase}}.dto.ts"
+    },
+    "entity": {
+      "description": "Create an entity file",
+      "src": "./scaffolds/entity.tp",
+      "dest": "./src/features/{{resource.plural.hyphenCase}}/{{resource.singular.hyphenCase}}.entity.ts"
+    },
+    "repo": {
+      "description": "Create a repo file",
+      "src": "./scaffolds/repo.tp",
+      "dest": "./src/features/{{resource.plural.hyphenCase}}/{{resource.singular.hyphenCase}}.repo.ts"
+    },
+    "service": {
+      "description": "Create a service file",
+      "src": "./scaffolds/service.tp",
+      "dest": "./src/features/{{resource.plural.hyphenCase}}/services/{{resource.singular.hyphenCase}}.service.ts"
+    },
+    "test": {
+      "description": "Create a test file",
+      "src": "./scaffolds/test.tp",
+      "dest": "./src/__tests__/unit/{{resource.plural.hyphenCase}}/{{resource.singular.hyphenCase}}.service.test.ts"
+    },
+    "model": {
+      "description": "Inject a Prisma model into an existing schema.prisma file",
+      "src": "./scaffolds/prisma.model.tp",
+      "dest": "inject"
+    },
+    "feature": ["entity", "dto", "repo", "controller", "route", "test"]
+  }
 }
