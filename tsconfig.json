@@ -13,9 +13,13 @@
     "forceConsistentCasingInFileNames": true,
     "experimentalDecorators": true,
     "typeRoots": ["./src/types"],
-    "noFallthroughCasesInSwitch": false
+    "noFallthroughCasesInSwitch": false,
+    "baseUrl": ".",
+    "paths": {
+      "@/*": ["./src/*"]
+    }
   },
-  "include": ["./*.js", "src/**/*.ts"],
-  "exclude": ["build"],
+  "include": ["src/**/*.ts", "./*.js"],
+  "exclude": ["build", "node_modules", "prisma"],
   "types": ["jest"]
 }

@@ -1,12 +1,12 @@
-import { PrismaClient } from "@prisma/client";
-import { mockDeep, DeepMockProxy } from "jest-mock-extended";
+import { beforeEach, jest } from "@jest/globals";
 
-export type MockContext = {
-  prisma: DeepMockProxy<PrismaClient>;
-};
+export function globalTestSetup() {
+  // Global test setup
+  process.env.NODE_ENV = "test";
+  process.env.LOG_LEVEL = "error";
 
-export const createDbMock = (): MockContext => {
-  return {
-    prisma: mockDeep<PrismaClient>(),
-  };
-};
+  beforeEach(() => {
+    // Reset mocks before each test
+    jest.clearAllMocks();
+  });
+}

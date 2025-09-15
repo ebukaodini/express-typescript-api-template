@@ -1,11 +1,21 @@
-import { ValidationError, validate } from "class-validator";
-import { HttpStatusCode } from "axios";
-import { NextFunction, Request, Response } from "express";
+import { InternalServerError, ValidationError } from "@/bootstrap/errors";
+import { NextFunction, Request, Response } from "./extend-express";
+import {
+  ValidationError as ClassValidationError,
+  validate,
+} from "class-validator";
 
-export function validator(Dto: any, group: string): any {
+type ValidatorInput = "body" | "params" | "query" | "headers" | "cookies";
+
+export function validator(
+  Dto: any,
+  group: string,
+  input: ValidatorInput = "body"
+): any {
   return async (req: Request, res: Response, next: NextFunction) => {
     try {
-      const dtoData = Dto.fromJson(req.body!);
+      const inputData = req[input];
+      const dtoData = Dto.fromJson(inputData!);
 
       const errors = await validate(dtoData, {
         groups: [group],
@@ -19,26 +29,20 @@ export function validator(Dto: any, group: string): any {
       // Handle validation error
       if (errors.length > 0) {
         const validationErrors = mapErrors(errors);
-        return res.error(
-          "Validation failed",
-          validationErrors,
-          HttpStatusCode.UnprocessableEntity
-        );
+        // return res.error("Validation failed", validationErrors, 422);
+        throw new ValidationError("Validation failed");
       }
 
       req.updateContext({ validData: dtoData });
       next();
     } catch (error: any) {
-      return res.error(
-        "Internal server error",
-        error.message,
-        HttpStatusCode.InternalServerError
-      );
+      // return res.error("Internal server error", error.message, 500);
+      throw new InternalServerError();
     }
   };
 }
 
-const mapErrors = (errors: ValidationError[]) => {
+const mapErrors = (errors: ClassValidationError[]) => {
   const mappedErrors: any = {};
 
   for (const error of errors) {
