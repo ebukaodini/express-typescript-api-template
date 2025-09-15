@@ -13,17 +13,9 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-enum Role {
-  ADMIN
-  USER
-}
-
 model Users {
-  id        Int      @id @default(autoincrement())
-  name      String   @map("name")
-  role      Role     @default(USER)
-  createdAt DateTime @default(now()) @map("created_at")
-  updatedAt DateTime @updatedAt @map("updated_at")
+  id   Int    @id @default(autoincrement())
+  name String @map("name")
 
   @@map("users")
 }
